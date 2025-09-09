@@ -1,0 +1,20 @@
+.child-one {
+  .child-header {
+    margin-bottom: 12px;
+  }
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid #eee;
+  padding: 8px 10px;
+} 

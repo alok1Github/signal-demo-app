@@ -1,0 +1,76 @@
+<div class="container">
+  <header class="header">
+    <h1>Zoneless With Signals Demo</h1>
+    <p>Demonstrating Angular signals in a zoneless setup with parent-child components</p> 
+  </header>
+  <div class="badges">
+    <span class="cd-badge" title="Non-reactive render counter">After Render (local): <span #renderCount>0</span></span>
+  </div>
+
+  <div class="content-grid">
+    <!-- Counter Section (Signal) -->
+    <section class="demo-section">
+      <h2>Event-Driven Updates (Signal)</h2>
+      <div class="counter-card">
+        <div class="counter-display">
+          <span class="counter-value">{{ counter() }}</span>
+          
+        </div>
+        <button class="btn-primary" (click)="incrementCounter()">
+          Increment Counter
+        </button>
+      </div>
+    </section>
+        <!-- Timer Section with button -->
+          <section class="demo-section">
+            <h2>Signal Update Scenarios</h2>
+            <div class="counter-card">
+              <div class="counter-display">
+                <span class="counter-label">Tick signal:</span>
+                <span class="counter-value">{{ tick() }}</span>
+              </div>
+            </div>
+          </section>
+          <section class="demo-section">
+            <h2>Signal Update Scenarios</h2>
+            <div class="counter-card">
+              <div class="counter-display">
+                <span class="counter-label">Tick with another signal:</span>
+                <span class="counter-value">{{ ticks2() }}</span>
+              </div>
+            </div>
+          </section>
+
+    <!-- Parent Signal Input Section -->
+    <section class="demo-section">
+      <h2>Parent Signal Input</h2>
+      <div class="input-card">
+        <input 
+          type="text" 
+          [value]="inputData()" 
+          (input)="updateInputData($any($event.target).value)"
+          placeholder="Enter data for child components"
+          class="data-input"
+        />
+      </div>
+      <div class="input-card">
+        <input 
+          type="text" 
+          [value]="extraData()" 
+          (input)="updateExtraData($any($event.target).value)"
+          placeholder="Enter extra data for child-one"
+          class="data-input"
+        />
+      </div>
+    </section> 
+
+    <!-- Child Components Section -->
+    <section class="demo-section full-width">
+      <h2>Child Components (Signals + Zoneless)</h2>
+      <div class="child-components">
+        <app-zoneless-with-signals-child-one [parentData]="inputData()" [extraInfo]="extraData()"></app-zoneless-with-signals-child-one>
+        <app-zoneless-with-signals-child-two [parentData]="inputData()"></app-zoneless-with-signals-child-two>
+      </div>
+    </section>
+  </div>
+</div> 

@@ -1,0 +1,34 @@
+<div class="container">
+  <div class="bell-notification" *ngIf="showBell">
+    <span class="bell-icon">🔔</span>
+    <span class="bell-text">{{ message }}</span>
+  </div>
+
+  <header class="header">
+    <h1>Zone-full CRUD Demo (Default CD)</h1>
+    <p>Property updates, async tick, HTTP, and Inputs/Outputs (no signals)</p>
+  </header>
+
+  <div class="content-grid">
+    <section class="demo-section">
+      <h2>Async Tick</h2>
+      <div class="timer-card">
+        <div class="timer-display">
+          <span class="timer-label">Elapsed Time:</span>
+          <span class="timer-value">{{ tick }}s</span>
+        </div>
+        <p class="timer-note">Updates automatically every second</p>
+      </div>
+    </section>
+
+    <section class="demo-section full-width">
+      <div class="child-components">
+        <app-zone-crud-child-list [users]="users" (select)="selectUser($event)"></app-zone-crud-child-list>
+        <app-zone-crud-child-detail [user]="selectedUser" (save)="saveUser($event)"></app-zone-crud-child-detail>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" (click)="refresh()">Refresh</button>
+      </div>
+    </section>
+  </div>
+</div> 

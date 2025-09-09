@@ -1,0 +1,58 @@
+<div class="child">
+  <h4>Child Component</h4>
+  
+  <div class="dropdown-section">
+    <h5>User Dropdown (Signal → Observable → Signal)</h5>
+    
+    <div class="dropdown-container">
+      <button 
+        type="button" 
+        class="dropdown-button"
+        (click)="toggleDropdown()"
+        [class.open]="isDropdownOpen()"
+      >
+        <span *ngIf="selectedUser(); else placeholder">
+          {{ selectedUser()?.name }}
+        </span>
+        <ng-template #placeholder>
+          Select a user...
+        </ng-template>
+        <span class="dropdown-arrow">▼</span>
+      </button>
+      
+      <div class="dropdown-menu" *ngIf="isDropdownOpen()">
+        <div *ngFor="let user of users()" 
+             class="dropdown-item"
+             [class.selected]="user.id === selectedUserId()"
+             (click)="selectUser(user.id)">
+          {{ user.name }}
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="data-sections">
+    <div class="original-data">
+      <h5>Original Signals:</h5>
+      <p>Name: {{ userName() }}</p>
+      <p>Age: {{ userAge() }}</p>
+    </div>
+    
+    <div class="processed-data">
+      <h5>Processed (Computed):</h5>
+      <p>Name: {{ processedUserName() }}</p>
+      <p>Age: {{ processedUserAge() }}</p>
+    </div>
+    
+    <div class="processed-observable">
+      <h5>Processed via Observable:</h5>
+      <p *ngIf="processedUser(); else processing">
+        Name: {{ processedUser()?.name }}<br>
+        Age: {{ processedUser()?.age }}
+      </p>
+      <ng-template #processing>
+        <p>Processing...</p>
+      </ng-template>
+    </div>
+  </div>
+</div> 

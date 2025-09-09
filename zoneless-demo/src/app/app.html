@@ -1,0 +1,57 @@
+<div class="app-container">
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <h1 class="app-title">Zoneless Change Detection Demo</h1>
+        <span class="cd-badge" title="Render passes (afterViewChecked)">Renders : <span #cdCount>0</span></span>
+        <span class="cd-badge" title="ApplicationRef.tick (global)">Global: <span #globalCount>0</span></span> 
+        <p class="app-subtitle">True Zoneless Angular Application</p>
+      </div>
+      
+      <nav class="main-navigation">
+        <div class="nav-container">
+          <a routerLink="/zoneless" routerLinkActive="active" class="nav-link">
+            <span class="nav-icon">⚡</span>
+            <span class="nav-text">Zoneless</span>
+          </a>
+          <a routerLink="/zoneless-with-signals" routerLinkActive="active" class="nav-link">
+            <span class="nav-icon">🔔</span>
+            <span class="nav-text">Zoneless + Signals</span>
+          </a>
+          <a routerLink="/zoneless-with-signals-default" routerLinkActive="active" class="nav-link">
+            <span class="nav-icon">✅</span>
+            <span class="nav-text">Default + Signals</span>
+          </a>
+          <a routerLink="/signals-crud" routerLinkActive="active" class="nav-link">
+            <span class="nav-icon">🧪</span>
+            <span class="nav-text">Signals CRUD</span>
+          </a>
+          <a routerLink="/signal-fundamentals/start" routerLinkActive="active" class="nav-link">
+            <span class="nav-icon">🟢</span>
+            <span class="nav-text">Signal Fundamentals</span>
+          </a>
+          <a routerLink="/input-demo" routerLinkActive="active" class="nav-link">
+            <span class="nav-icon">🔄</span>
+            <span class="nav-text">Input Demo</span>
+          </a>
+          <a routerLink="/viewchild-comparison" routerLinkActive="active" class="nav-link">
+            <span class="nav-icon">👁️</span>
+            <span class="nav-text">ViewChild Comparison</span>
+          </a>
+
+
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <p>&copy; 2024 Zoneless Change Detection Demo. Built with Angular 20.</p>
+    </div>
+  </footer>
+</div>

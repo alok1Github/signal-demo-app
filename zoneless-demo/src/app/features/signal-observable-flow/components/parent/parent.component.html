@@ -1,0 +1,20 @@
+<div class="parent">
+  <h3>Parent Component</h3>
+  
+  <div class="controls">
+    <button (click)="updateUser()">Update User</button>
+    <button (click)="clearUser()">Clear User</button>
+  </div>
+  
+  <div class="info">
+    <p>Name: {{ userName() }}</p>
+    <p>Age: {{ userAge() }}</p>
+    <p>Info: {{ userInfo() }}</p>
+  </div>
+  
+  <div class="validation" [class.valid]="isValid()" [class.invalid]="!isValid()">
+    <p>{{ validationMessage() }}</p>
+  </div>
+  
+  <app-child></app-child>
+</div> 

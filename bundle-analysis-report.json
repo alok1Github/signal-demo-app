@@ -1,0 +1,20 @@
+{
+  "zoneless-app": {
+    "totalSize": 257794,
+    "files": [
+      {
+        "name": "zoneless-demo/browser/main-GDKRIEU2.js",
+        "size": 257794,
+        "formattedSize": "251.75 KB"
+      },
+      {
+        "name": "zoneless-demo/browser/styles-5INURTSO.css",
+        "size": 0,
+        "formattedSize": "0 Bytes"
+      }
+    ],
+    "mainBundle": 257794,
+    "polyfills": 0,
+    "vendor": 0
+  }
+}

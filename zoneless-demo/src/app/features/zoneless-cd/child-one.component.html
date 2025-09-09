@@ -1,0 +1,37 @@
+<div class="child-one">
+  <div class="child-header">
+    <h3>Data retrieved from HTTP with async pipe (Zoneless)</h3>
+    <div class="parent-data">
+      <strong>Parent Data:</strong> {{ parentData }}
+    </div>
+    <div class="parent-data">
+      <strong>Extra Info:</strong> {{ extraInfo }}
+    </div>
+    <div class="parent-data">
+      <strong>Render:</strong> {{ renderTick }}
+    </div>
+  </div>
+  
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Username</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for(member of members$ | async; track member.id) {
+          <tr>
+            <td>{{ member.id }}</td>
+            <td>{{ member.name }}</td>
+            <td>{{ member.username }}</td>
+            <td>{{ member.email }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div> 

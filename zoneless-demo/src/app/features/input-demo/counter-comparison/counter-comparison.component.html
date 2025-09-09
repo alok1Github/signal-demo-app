@@ -1,0 +1,31 @@
+<div class="comparison-container">
+  <h2>🔄 vs ⚡ Counter Comparison</h2>
+  <p class="description">
+    Compare the old decorator/lifecycle approach with the new signals + input functions approach
+  </p>
+  
+  <div class="input-control">
+    <label>Change Initial Value:</label>
+    <input 
+      [value]="initialValue" 
+      (input)="onInitialValueChange($event)" 
+      placeholder="Enter initial value"
+      type="number">   
+  </div>
+  
+  <div class="counters-grid">
+    <app-old-counter [initialValue]="initialValue"></app-old-counter>
+   <!--  <app-new-counter [initialValue]="initialValue"></app-new-counter> -->
+  </div>
+  
+<!--   <div class="key-differences">
+    <h3>Key Differences:</h3>
+    <ul>
+      <li><strong>Old Way:</strong> Uses @Input decorator, implements OnInit/OnChanges, manual state tracking</li>
+      <li><strong>New Way:</strong> Uses input() function, signals, computed values, effects, automatic reactivity</li>
+      <li><strong>Reactivity:</strong> Old way requires manual updates, new way is automatic</li>
+      <li><strong>Lifecycle:</strong> Old way has explicit hooks, new way uses effects</li>
+      <li><strong>Input Handling:</strong> Old way uses @Input decorator, new way uses input() function</li>
+    </ul>
+  </div> -->
+</div> 

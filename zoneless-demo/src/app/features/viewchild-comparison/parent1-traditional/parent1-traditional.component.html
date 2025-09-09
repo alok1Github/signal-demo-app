@@ -1,0 +1,21 @@
+<div class="parent">
+  <h3>Traditional ViewChild</h3>
+  
+  <div *ngIf="childUsers && childUsers.length > 0">
+    <p>Users from ViewChild: {{ childUsers.length }}</p> 
+  </div>
+
+  <div *ngIf="childUsersLoading">
+    <p>Loading users...</p>   
+  </div>
+  
+  <div *ngIf="!childUsers || childUsers.length === 0">
+    <p>Users not available - Traditional ViewChild issue</p>
+  </div>
+
+
+   <button (click)="toggleChild()">Toggle Child</button>
+  
+   <app-child *ngIf="showChild"></app-child>
+
+</div> 

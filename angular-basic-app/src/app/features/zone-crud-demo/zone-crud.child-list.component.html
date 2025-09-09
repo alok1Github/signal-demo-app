@@ -1,0 +1,24 @@
+<div class="list">
+  <div class="list-header">
+    <h3>Users</h3>
+    <button class="btn" (click)="users.length && select.emit(users[0])" [disabled]="!users.length">Select First</button>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Username</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of users" (click)="select.emit(u)">
+        <td>{{ u.id }}</td>
+        <td>{{ u.name }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.email }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div> 

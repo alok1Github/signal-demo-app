@@ -1,0 +1,82 @@
+.old-way {
+  border-left: 4px solid #ff6b6b;
+  
+  h3 {
+    color: #ff6b6b;
+  }
+}
+
+.counter-card {
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  
+  h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+}
+
+.input-group {
+  margin-bottom: 20px;
+  
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    
+    &:focus {
+      outline: none;
+      border-color: #007bff;
+    }
+  }
+}
+
+.display-values {
+  margin-bottom: 20px;
+  
+  p {
+    margin: 8px 0;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    border-left: 3px solid #007bff;
+  }
+}
+
+.counter-section {
+  text-align: center;
+  
+  .btn-increment {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 15px;
+    
+    &:hover {
+      background: #0056b3;
+    }
+  }
+  
+  p {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+  }
+} 

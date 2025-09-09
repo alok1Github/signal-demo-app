@@ -1,0 +1,22 @@
+<div class="detail">
+  <h3>Details</h3>
+
+  <form *ngIf="user" (ngSubmit)="commit()">
+    <div class="row">
+      <label>Name</label>
+      <input type="text" [(ngModel)]="user.name" name="name" />
+    </div>
+    <div class="row">
+      <label>Username</label>
+      <input type="text" [(ngModel)]="user.username" name="username" />
+    </div>
+    <div class="row">
+      <label>Email</label>
+      <input type="email" [(ngModel)]="user.email" name="email" />
+    </div>
+    <div class="actions">
+      <button class="btn" type="submit">Save</button>
+    </div>
+  </form>
+  <p *ngIf="!user">Select a user from the list</p>
+</div> 

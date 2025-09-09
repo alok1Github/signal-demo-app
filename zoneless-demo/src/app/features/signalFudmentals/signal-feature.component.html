@@ -1,0 +1,38 @@
+<!-- <section>
+  <h2>Signal Feature</h2>
+
+  <label>
+    First name:
+    <input [value]="firstName()" (input)="updateFirst($any($event.target).value)" />
+  </label>
+
+  <label>
+    Last name:
+    <input [value]="lastName()" (input)="updateLast($any($event.target).value)" />
+  </label>
+
+  <p>Full name: <strong>{{ fullName$ | async }}</strong></p>
+</section>
+ -->
+<section>
+  <h2>Observable Feature</h2>
+  <div class="section-block">
+    <ng-container *ngIf="fullName$ | async as name">
+
+    <div class="form-grid">
+      <label>
+        First name:
+        <input [value]="name.firstName" (input)="updateFirst($any($event.target).value)" />
+      </label>
+    
+      <label>
+        Last name:
+        <input [value]="name.lastName" (input)="updateLast($any($event.target).value)" />
+      </label>
+    </div>
+  
+    <p>Full name: <strong>{{ name.fullName }}</strong></p>
+    </ng-container>
+  </div>
+</section>
+

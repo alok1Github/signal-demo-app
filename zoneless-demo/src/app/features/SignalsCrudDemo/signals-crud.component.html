@@ -1,0 +1,54 @@
+<div class="container">
+
+  <header class="header">
+    <h1>Signals CRUD Demo (Zoneless)</h1>
+    <p>Simple GET/READ/UPDATE demo using signals and signal inputs</p>
+  </header>
+
+   <!-- Timer Section (Signal) -->
+   <section class="demo-section">
+    <h2>Automatic Updates - Set Asynchronously (Signal)</h2>
+    <div class="timer-card">
+      <div class="timer-display">
+        <span class="timer-label">Elapsed Time:</span>
+        <span class="timer-value">{{ tick() }}s</span>
+        <span class="timer-value">{{ CalcaulateValue() }}</span>
+      </div>
+      <p class="timer-note">Updates automatically every second</p>
+    </div>
+  </section>
+
+  <div class="content-grid">
+    <section class="demo-section full-width">
+      <div class="child-components">
+        <app-signals-crud-child-list [users]="users()" (select)="selectUser($event)"></app-signals-crud-child-list>
+        <app-signals-crud-child-detail [user]="selectedUser()" (save)="saveUser($event)"></app-signals-crud-child-detail>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" (click)="refresh()">Refresh</button>
+        <button class="btn-primary" (click)="noop()">No-op (Angular)</button>
+        <button class="btn-primary" #noopNative>No-op (Nativess)</button>
+      </div>
+    </section>
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Username</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (u of users2(); track u.id) {
+        <tr >
+          <td>{{ u.id }}</td>
+          <td>{{ u.name }}</td>
+          <td>{{ u.username }}</td>
+          <td>{{ u.email }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div> 

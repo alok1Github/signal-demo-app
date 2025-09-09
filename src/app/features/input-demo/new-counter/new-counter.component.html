@@ -1,0 +1,23 @@
+<div class="counter-card new-way">
+  <h3>⚡ New Way (Signals)</h3>
+  
+  <div class="input-group">
+    <label>Enter a number:</label>
+    <input 
+      [value]="inputValue()" 
+      (input)="onInputChange($event)" 
+      placeholder="Enter a number"
+      type="number">
+  </div>
+  
+  <div class="display-values">
+    <p><strong>Input value:</strong> {{ inputValue() || 'None' }}</p>
+    <p><strong>Doubled:</strong> {{ doubledValue() || 'None' }}</p>
+    <p><strong>Previous value:</strong> {{ previousValue() || 'None' }}</p>
+  </div>
+  
+  <div class="counter-section">
+    <button (click)="increment()" class="btn-increment">➕ Increment</button>
+    <p><strong>Count:</strong> {{ count() }}</p>
+  </div>
+</div> 

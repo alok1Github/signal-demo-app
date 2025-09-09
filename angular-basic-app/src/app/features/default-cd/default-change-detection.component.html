@@ -1,0 +1,74 @@
+<div class="container">
+
+  <header class="header">
+    <h1>Default Change Detection Demo</h1>
+    <p>Demonstrating Angular's default change detection strategy with parent-child components</p>
+  </header>
+
+  <div class="content-grid">
+    <!-- Counter Section -->
+    <section class="demo-section">
+      <div class="stats-row">
+        <div class="stats-subsection">
+          <h3 class="subsection-title">Property update synchronously</h3>
+          <div class="counter-card">
+            <div class="counter-display">
+              <span class="counter-value">{{ counter }}</span>
+            </div>
+            <button class="btn-primary" (click)="incrementCounter()">
+              Increment Counter
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-divider" aria-hidden="true"></div>
+
+        <div class="stats-subsection">
+          <h3 class="subsection-title">Property update asynchronously</h3>
+          <div class="timer-card">
+            <div class="timer-display">
+              <span class="timer-label">Elapsed Time</span>
+              <span class="timer-value">{{ tick }}s</span>
+            </div>
+            <p class="timer-note">Updates automatically every second</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  <span class="timer-value">{{ CalcaulateValue() }}</span>
+
+    <!-- Input Data Section -->
+    <section class="demo-section">
+      <h2>Input Data for Child Components</h2>
+      <div class="input-card">
+        <input 
+          type="text" 
+          [value]="inputData" 
+          (input)="updateInputData($any($event.target).value)"
+          placeholder="Enter data for child components"
+          class="data-input"
+        />
+        <p class="input-note">This data will be passed to both child components</p>
+      </div>
+      <div class="input-card">
+        <input 
+          type="text" 
+          [value]="extraData" 
+          (input)="updateExtraData($any($event.target).value)"
+          placeholder="Enter extra data for child components"
+          class="data-input"
+        />
+        <p class="input-note">Extra data passed as second input</p>
+      </div>
+    </section>
+
+    <!-- Child Components Section -->
+    <section class="demo-section full-width">
+      <h2>Child Components</h2>
+      <div class="child-components">
+        <app-child-one [parentData]="inputData" [extraInfo]="extraData"></app-child-one>
+        <app-child-two [parentData]="inputData" ></app-child-two>
+      </div>
+    </section>
+  </div>
+</div>

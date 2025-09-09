@@ -1,0 +1,24 @@
+<div class="child">
+  <h4>Users List Component</h4>
+
+  <div *ngIf="usersLoading()">Loading users...</div>
+  <div *ngIf="!usersLoading() && users().length > 0">
+    <p>Total Users: {{ users().length }}</p>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users()">
+          <td>{{ user.id }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div> 

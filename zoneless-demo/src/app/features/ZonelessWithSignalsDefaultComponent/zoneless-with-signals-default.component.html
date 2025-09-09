@@ -1,0 +1,74 @@
+<div class="container">
+  <header class="header">
+    <h1>Zoneless With Signals Demo (Default CD)</h1>
+    <p>Demonstrating Angular signals with default change detection and parent-child components</p> 
+  </header>
+  <div class="badges">
+    <span class="cd-badge" title="Non-reactive render counter">After Render (local): <span #renderCount>0</span></span>
+  </div>
+
+  <div class="content-grid">
+    <section class="demo-section">
+      <h2>Event-Driven Updates (Signal)</h2>
+      <div class="counter-card">
+        <div class="counter-display">
+          <span class="counter-value">{{ counter() }}</span>
+        </div>
+        <button class="btn-primary" (click)="incrementCounter()">
+          Increment Counter
+        </button>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>Signal Update Scenarios</h2>
+      <div class="counter-card">
+        <div class="counter-display">
+          <span class="counter-label">Tick signal:</span>
+          <span class="counter-value">{{ tick() }}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>Signal Update Scenarios</h2>
+      <div class="counter-card">
+        <div class="counter-display">
+          <span class="counter-label">Tick with another signal:</span>
+          <span class="counter-value">{{ ticks2 ()}}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2>Parent Signal Input</h2>
+      <div class="input-card">
+        <input 
+          type="text" 
+          [value]="inputData()" 
+          (input)="updateInputData($any($event.target).value)"
+          placeholder="Enter data for child components"
+          class="data-input"
+        />
+      </div>
+      <div class="input-card">
+        <input 
+          type="text" 
+          [value]="extraData()" 
+          (input)="updateExtraData($any($event.target).value)"
+          placeholder="Enter extra data for child components"
+          class="data-input"
+        />
+        <p class="input-note">Extra data passed as second input</p>
+      </div>
+    </section> 
+
+    <section class="demo-section full-width">
+      <h2>Child Components (Signals + Default CD)</h2>
+      <div class="child-components">
+        <app-zoneless-with-signals-default-child-one [parentData]="inputData()"></app-zoneless-with-signals-default-child-one>
+        <app-zoneless-with-signals-default-child-two [parentData]="inputData()"></app-zoneless-with-signals-default-child-two>
+      </div>
+    </section>
+  </div>
+</div> 

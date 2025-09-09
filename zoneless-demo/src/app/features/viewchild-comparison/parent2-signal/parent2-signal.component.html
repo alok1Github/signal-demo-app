@@ -1,0 +1,23 @@
+
+<div class="parent">
+  <h3>Signal ViewChild</h3>
+  
+  
+  <button (click)="toggleChild()">
+    {{ showChild() ? 'Hide' : 'Show' }} Child
+  </button>
+
+  <div *ngIf="childUsersLoading()">
+    <p>Loading users...</p>
+    <app-child></app-child>
+  </div>
+  
+  <div *ngIf="!childUsersLoading() && childUsers().length === 0">
+    <p>Users not available - Signal ViewChild issue</p>
+  </div>
+  
+  <!-- Always render child component so viewChild() can find it -->
+ <div *ngIf="showChild()" class="child-container">
+    <app-child></app-child>
+  </div> 
+</div>

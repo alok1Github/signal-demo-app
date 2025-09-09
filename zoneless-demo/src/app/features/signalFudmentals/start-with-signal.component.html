@@ -1,0 +1,54 @@
+<section>
+  <h2>Start With Signal</h2>
+
+  <div class="section-block">
+    <h3>Basics</h3>
+    <p>Message: {{ message() }}</p>
+    <p>Count: {{ count() }}</p>
+    <p>User: {{ user() }}</p>
+    <p>Derived (count + user): {{ drived() }}</p>
+    <div class="actions">
+      <button (click)="increment()">Increment</button>
+      <button (click)="setMessage('Updated!')">Set Message</button>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <h3>Products (computed + filters)</h3>
+    <div class="filters">
+      <label>
+        Search:
+        <input type="text" [value]="search()" (input)="setSearch($any($event.target).value)" />
+      </label>
+      <label>
+        Min price:
+        <input type="number" [value]="minPrice()" (input)="setMinPrice(+$any($event.target).value)" />
+      </label>
+      <label>
+        <input type="checkbox" [checked]="inStockOnly()" (change)="setInStockOnly($any($event.target).checked)" />
+        In stock only
+      </label>
+    </div>
+
+    <div class="product-grid">
+      <div class="stats">
+        <p>Total products: {{ totalCount() }}</p>
+        <p>Total price: {{ totalPrice() | number:'1.2-2' }}</p>
+        <p>Average price: {{ averagePrice() | number:'1.2-2' }}</p>
+        <p>Can checkout: {{ canCheckout() ? 'Yes' : 'No' }}</p>
+      </div>
+
+      <ul>
+        <li *ngFor="let p of filteredProducts()">
+          <strong>{{ p.name }}</strong> - ${{ p.price | number:'1.2-2' }}
+          <span> [{{ p.inStock ? 'In stock' : 'Out of stock' }}]</span>
+          <button (click)="toggleStock(p.id)">{{ p.inStock ? 'Mark Out' : 'Mark In' }}</button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="actions">
+      <button (click)="addRandomProduct()">Add Random Product</button>
+    </div>
+  </div>
+</section> 

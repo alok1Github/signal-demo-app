@@ -1,0 +1,59 @@
+<div class="comparison-demo">
+  <h2>Old Way vs New Way (Signals)</h2>
+  
+  <!-- OLD WAY -->
+  <section class="old-way">
+    <h3>❌ OLD WAY (Decorators + Lifecycle)</h3>
+    <div class="code-example">
+      <h4>Old Component Problems:</h4>
+      <ul>
+        <li>❌ Manual subscription management</li>
+        <li>❌ Memory leak risks</li>
+        <li>❌ Complex lifecycle hooks</li>
+        <li>❌ Boilerplate code</li>
+        <li>❌ Need to implement OnInit, OnDestroy</li>
+        <li>❌ Manual takeUntil and destroy$ management</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEW WAY -->
+  <section class="new-way">
+    <h3>✅ NEW WAY (Signals + Functions)</h3>
+    <div class="code-example">
+      <h4>New Component Benefits:</h4>
+      <ul>
+        <li>✅ Automatic cleanup</li>
+        <li>✅ No memory leaks</li>
+        <li>✅ Simple functions</li>
+        <li>✅ Less boilerplate</li>
+        <li>✅ No lifecycle hooks needed</li>
+        <li>✅ Automatic dependency tracking</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- LIVE DEMO -->
+  <section class="live-demo">
+    <h3>🎯 Live Demo</h3>
+    
+    <div class="demo-controls">
+      <button (click)="updateData()">Update Data</button>
+      <button (click)="addItem()">Add Item</button>
+      <button (click)="clearData()">Clear Data</button>
+    </div>
+    
+    <div class="data-display">
+      <h4>Current Data:</h4>
+      <p>Count: {{ dataCount() }}</p>
+      <p>Items: {{ data().length }}</p>
+      <p>Total: {{ total() }}</p>
+    </div>
+    
+    <div class="items-list">
+      <div *ngFor="let item of data(); trackBy: trackByFn" class="item">
+        {{ item.name }} - ${{ item.price }}
+      </div>
+    </div>
+  </section>
+</div> 

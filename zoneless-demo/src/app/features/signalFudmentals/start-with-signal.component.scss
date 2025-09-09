@@ -1,0 +1,107 @@
+section {
+  display: grid;
+  gap: 16px;
+}
+
+/* Card-like blocks to visually separate basics vs products */
+.section-block {
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+/* Headings spacing */
+h2 {
+  margin: 0 0 12px 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Inline control groups */
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+input[type="text"], input[type="number"], input[type="checkbox"] {
+  accent-color: #3498db;
+}
+
+input[type="text"], input[type="number"] {
+  width: 260px;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.95rem;
+}
+
+/* Actions row */
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+button {
+  appearance: none;
+  border: 1px solid #d1d5db;
+  background: #f8fafc;
+  color: #2c3e50;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+button:hover {
+  background: #eef2f7;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Two-column layout for stats and product list */
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Lists and stats */
+.stats {
+  display: grid;
+  gap: 6px;
+}
+
+ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 18px;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+} 

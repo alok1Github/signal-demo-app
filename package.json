@@ -1,0 +1,34 @@
+{
+  "name": "angular-performance-comparison",
+  "version": "1.0.0",
+  "description": "Bundle size and performance comparison between Angular Zone.js and Zoneless apps",
+  "main": "index.js",
+  "scripts": {
+    "analyze": "node bundle-analysis.js",
+    "test-performance": "node performance-test.js",
+    "start-dashboard": "npx http-server -p 8080 -o comparison-dashboard.html",
+    "compare": "npm run analyze && npm run test-performance",
+    "serve-apps": "concurrently \"cd angular-basic-app && npm start\" \"cd zoneless-demo && npm start -- --port 4201\"",
+    "run-comparison": "node run-comparison.js",
+    "quick-start": "node run-comparison.js --bundle-only",
+    "start-apps": "node start-apps.js"
+  },
+  "dependencies": {
+    "puppeteer": "^21.0.0",
+    "concurrently": "^8.0.0",
+    "http-server": "^14.1.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  },
+  "keywords": [
+    "angular",
+    "performance",
+    "bundle-size",
+    "zone.js",
+    "zoneless",
+    "change-detection"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+} 

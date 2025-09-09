@@ -1,0 +1,34 @@
+<div class="child-two">
+  <div class="child-header">
+    <h3>Data retrieved from HTTP and stored in a signal array (Default CD)</h3> 
+    <div class="parent-data">
+      <strong>Parent Data:</strong> {{ parentData() }}
+    </div>
+    <div class="parent-data">
+      <strong>Render:</strong> {{ renderTick }}
+    </div>   
+  </div>
+  
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Username</th>
+          <th>Website</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for(member of members(); track member.id) {
+          <tr>
+            <td>{{ member.id }}</td>
+            <td>{{ member.name }}</td>
+            <td>{{ member.username }}</td>
+            <td>{{ member.website }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div> 

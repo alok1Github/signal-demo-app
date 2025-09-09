@@ -1,0 +1,62 @@
+section {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+/* Card container */
+.section-block {
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+h2 {
+  margin: 0 0 12px 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+input[type="text"] {
+  width: 260px;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.95rem;
+}
+
+/* Buttons */
+button {
+  appearance: none;
+  border: 1px solid #d1d5db;
+  background: #f8fafc;
+  color: #2c3e50;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+button:hover {
+  background: #eef2f7;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Summary row */
+p {
+  margin: 0;
+} 

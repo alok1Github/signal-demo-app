@@ -1,0 +1,14 @@
+{
+  "timestamp": "2025-08-21T14:58:34.012Z",
+  "summary": {
+    "bundleAnalysis": true,
+    "performanceTests": false,
+    "dashboard": true
+  },
+  "nextSteps": [
+    "1. Open http://localhost:8080 to view the comparison dashboard",
+    "2. Check bundle-analysis-report.json for detailed bundle analysis",
+    "3. Check performance-test-report.json for detailed performance metrics",
+    "4. Compare the results to understand the benefits of zoneless change detection"
+  ]
+}
